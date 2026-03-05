@@ -1,0 +1,239 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Streaming Text Animation */
+@keyframes fadeInChar {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Apply to streaming messages */
+.streaming-text {
+  animation: fadeInChar 0.1s ease-out;
+}
+
+/* Cursor animation - more natural blinking */
+.streaming-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background-color: currentColor;
+  margin-left: 2px;
+  animation: blink 1s step-end infinite;
+  vertical-align: text-bottom;
+}
+
+/* Smooth appearance for new content */
+.message-content {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Theme Variables */
+:root[data-theme="light"] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f9fafb;
+  --bg-tertiary: #f3f4f6;
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --text-tertiary: #9ca3af;
+  --border-color: #e5e7eb;
+  --accent-color: #3b82f6;
+  --success-color: #10b981;
+  --warning-color: #f59e0b;
+  --error-color: #ef4444;
+  --chat-bg-user: #3b82f6;
+  --chat-bg-assistant: #f3f4f6;
+  --chat-text-user: #ffffff;
+  --chat-text-assistant: #1f2937;
+}
+
+:root[data-theme="dark"] {
+  --bg-primary: #1f2937;
+  --bg-secondary: #111827;
+  --bg-tertiary: #374151;
+  --text-primary: #f9fafb;
+  --text-secondary: #d1d5db;
+  --text-tertiary: #9ca3af;
+  --border-color: #4b5563;
+  --accent-color: #60a5fa;
+  --success-color: #34d399;
+  --warning-color: #fbbf24;
+  --error-color: #f87171;
+  --chat-bg-user: #3b82f6;
+  --chat-bg-assistant: #374151;
+  --chat-text-user: #ffffff;
+  --chat-text-assistant: #f9fafb;
+}
+
+:root[data-theme="blue"] {
+  --bg-primary: #eff6ff;
+  --bg-secondary: #dbeafe;
+  --bg-tertiary: #bfdbfe;
+  --text-primary: #1e3a8a;
+  --text-secondary: #1e40af;
+  --text-tertiary: #3b82f6;
+  --border-color: #93c5fd;
+  --accent-color: #2563eb;
+  --success-color: #10b981;
+  --warning-color: #f59e0b;
+  --error-color: #ef4444;
+  --chat-bg-user: #2563eb;
+  --chat-bg-assistant: #dbeafe;
+  --chat-text-user: #ffffff;
+  --chat-text-assistant: #1e3a8a;
+}
+
+:root[data-theme="purple"] {
+  --bg-primary: #faf5ff;
+  --bg-secondary: #f3e8ff;
+  --bg-tertiary: #e9d5ff;
+  --text-primary: #581c87;
+  --text-secondary: #6b21a8;
+  --text-tertiary: #7c3aed;
+  --border-color: #c4b5fd;
+  --accent-color: #7c3aed;
+  --success-color: #10b981;
+  --warning-color: #f59e0b;
+  --error-color: #ef4444;
+  --chat-bg-user: #7c3aed;
+  --chat-bg-assistant: #f3e8ff;
+  --chat-text-user: #ffffff;
+  --chat-text-assistant: #581c87;
+}
+
+:root[data-theme="green"] {
+  --bg-primary: #f0fdf4;
+  --bg-secondary: #dcfce7;
+  --bg-tertiary: #bbf7d0;
+  --text-primary: #14532d;
+  --text-secondary: #166534;
+  --text-tertiary: #15803d;
+  --border-color: #86efac;
+  --accent-color: #16a34a;
+  --success-color: #22c55e;
+  --warning-color: #f59e0b;
+  --error-color: #ef4444;
+  --chat-bg-user: #16a34a;
+  --chat-bg-assistant: #dcfce7;
+  --chat-text-user: #ffffff;
+  --chat-text-assistant: #14532d;
+}
+
+/* Apply theme colors to body */
+body {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Chat interface theming */
+.chat-container {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+.chat-header {
+  background: linear-gradient(to right, var(--accent-color), var(--accent-color));
+  filter: brightness(0.95);
+}
+
+.message-user {
+  background-color: var(--chat-bg-user) !important;
+  color: var(--chat-text-user) !important;
+}
+
+.message-assistant {
+  background-color: var(--chat-bg-assistant) !important;
+  color: var(--chat-text-assistant) !important;
+}
+
+.input-field {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+.input-field:focus {
+  border-color: var(--accent-color);
+}
+
+.button-primary {
+  background-color: var(--accent-color);
+  color: #ffffff;
+}
+
+.button-primary:hover {
+  filter: brightness(1.1);
+}
+
+.button-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Theme transition animations */
+* {
+  transition: background-color 0.3s ease, 
+              color 0.3s ease, 
+              border-color 0.3s ease;
+}
+
+/* Smooth theme change */
+.theme-transition {
+  animation: themeChange 0.5s ease-in-out;
+}
+
+@keyframes themeChange {
+  0% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Custom scrollbar for dark theme */
+:root[data-theme="dark"] ::-webkit-scrollbar {
+  width: 8px;
+  background-color: var(--bg-secondary);
+}
+
+:root[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background-color: var(--bg-tertiary);
+  border-radius: 4px;
+}
+
+:root[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background-color: var(--border-color);
+}
